@@ -1,0 +1,23 @@
+bundle:
+  name: nyc-taxi-lakehouse
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for this environment
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: nyc_dev
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/prod
+    variables:
+      catalog: nyc_prod

@@ -1,0 +1,10 @@
+resources:
+  jobs:
+    nyc_taxi_pipeline:
+      name: nyc-taxi-pipeline
+      tasks:
+        - task_key: smoke_test
+          notebook_task:
+            notebook_path: ../notebooks/00_smoke_test.ipynb
+            base_parameters:
+              catalog: ${var.catalog}
